@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Canteen</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header/Navbar -->
+    <header class="header">
+      <div class="container header-container">
+        <div class="logo">
+          <a href="index.html">Campus Canteen</a>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="menu.html" class="nav-link">Menu</a></li>
+            <li><a href="feedback.html" class="nav-link">Feedback</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="cart-icon" id="cart-icon">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count">0</span>
+        </div>
+        
+        <!-- Cart Modal -->
+        <div class="cart-modal" id="cart-modal">
+          <div class="cart-modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+              <p>Loading cart items...</p>
+            </div>
+          </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1>Welcome to Campus Canteen</h1>
+          <p>Delicious food for students, faculty, and staff with a variety of options for every taste and diet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's Info -->
+    <section class="container today-info">
+      <div class="today-date">
+        <i class="fa-solid fa-calendar"></i>
+        <h2 id="today-date-text">Today is Wednesday, April 17, 2025</h2>
+      </div>
+      <div class="today-hours">
+        <i class="fa-solid fa-clock"></i>
+        <p id="today-hours-text">Loading hours...</p>
+      </div>
+    </section>
+    <!-- Menu Categories Preview -->
+    <section class="container menu-categories">
+      <h2>Our Menu Categories</h2>
+      <div class="tabs">
+        <div class="tabs-list">
+          <button class="tab-trigger" data-tab="breakfast">Breakfast</button>
+          <button class="tab-trigger" data-tab="lunch">Lunch</button>
+          <button class="tab-trigger" data-tab="dinner">Dinner</button>
+          <button class="tab-trigger" data-tab="snacks">Snacks</button>
+        </div>
+        <div class="tabs-content">
+          <div class="tab-content" id="breakfast">
+            <div class="category-banner breakfast-banner">
+              <div class="category-content">
+                <h3>Breakfast</h3>
+                <p>Start your day right with our selection of hot and cold breakfast options, from hearty omelets to fresh fruit parfaits.</p>
+                <a href="menu.html?category=breakfast" class="btn btn-primary">See Breakfast Options</a>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="lunch">
+            <div class="category-banner lunch-banner">
+              <div class="category-content">
+                <h3>Lunch</h3>
+                <p>Midday fuel for your busy schedule - salads, sandwiches, wraps, and hot entrées to keep you going strong.</p>
+                <a href="menu.html?category=lunch" class="btn btn-primary">See Lunch Options</a>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="dinner">
+            <div class="category-banner dinner-banner">
+              <div class="category-content">
+                <h3>Dinner</h3>
+                <p>Evening meals that satisfy - enjoy our hearty entrées, fresh sides, and comfort food classics after a long day of classes.</p>
+                <a href="menu.html?category=dinner" class="btn btn-primary">See Dinner Options</a>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="snacks">
+            <div class="category-banner snacks-banner">
+              <div class="category-content">
+                <h3>Snacks</h3>
+                <p>Quick bites between classes - grab-and-go options to keep your energy up throughout the day.</p>
+                <a href="menu.html?category=snacks" class="btn btn-primary">See Snack Options</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="text-center">Why Choose Campus Canteen?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3>Quick Service</h3>
+            <p>We know you're busy. Our service is designed to get you quality food without the wait.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3>Dietary Options</h3>
+            <p>Vegetarian, vegan, and gluten-free options available with clear labeling for allergens.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-face-smile"></i>
+            </div>
+            <h3>Student Focused</h3>
+            <p>Affordable options designed with students in mind, including meal plans and student discounts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section container">
+      <h2>We Value Your Feedback</h2>
+      <p>Help us improve your dining experience by sharing your thoughts. Let us know what you love or how we can serve you better.</p>
+      <a href="feedback.html" class="btn btn-primary btn-lg">Share Your Feedback</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <h3>Campus Canteen</h3>
+            <p>Providing delicious, nutritious meals to the campus community since 2010.</p>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>contact@campuscanteen.edu</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>(555) 123-4567</span>
+            </div>
+          </div>
+          <div class="footer-hours">
+            <h3>Today's Hours</h3>
+            <div id="footer-hours-content">
+              <p>Loading hours...</p>
+            </div>
+            <div class="mt-1">
+              <a href="contact.html" class="link-primary">View All Hours</a>
+            </div>
+          </div>
+          <div class="footer-location">
+            <h3>Location</h3>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>
+                Student Union Building<br />
+                123 Campus Drive<br />
+                University Heights, CA 90210
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year"></span> Campus Canteen. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="indextab.js"></script>
+    <script src="cart.js"></script>
+    <script src="details.js"></script>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Campus Canteen</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header/Navbar -->
+    <header class="header">
+      <div class="container header-container">
+        <div class="logo">
+          <a href="index.html">Campus Canteen</a>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="feedback.html" class="active">Feedback</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="search-icon">
+          <i class="fa-solid fa-search"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container feedback-page">
+      <div class="feedback-header">
+        <h1>Share Your Feedback</h1>
+        <p>We value your opinion! Let us know how we're doing and how we can improve.</p>
+      </div>
+
+      <!-- Feedback Form -->
+      <div class="feedback-form-container">
+        <form id="feedback-form" class="feedback-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Rate your experience</label>
+            <div class="rating-group">
+              <div class="rating-option">
+                <input type="radio" id="rating-1" name="rating" value="1">
+                <label for="rating-1">1</label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" id="rating-2" name="rating" value="2">
+                <label for="rating-2">2</label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" id="rating-3" name="rating" value="3">
+                <label for="rating-3">3</label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" id="rating-4" name="rating" value="4">
+                <label for="rating-4">4</label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" id="rating-5" name="rating" value="5" checked>
+                <label for="rating-5">5</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Feedback</label>
+            <textarea id="message" name="message" placeholder="Tell us about your experience..." rows="5" required></textarea>
+          </div>
+
+          <button type="submit" id="submit-feedback" class="btn btn-primary btn-block">Submit Feedback</button>
+        </form>
+      </div>
+
+      <!-- Alternative Contact Methods -->
+      <div class="alternate-contact">
+        <h2>Other Ways to Reach Us</h2>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <h3>Email Us</h3>
+            <p>For general inquiries or specific concerns</p>
+            <a href="mailto:contact@campuscanteen.edu" class="link-primary">contact@campuscanteen.edu</a>
+          </div>
+          <div class="contact-method">
+            <h3>Talk to Management</h3>
+            <p>Visit our office during business hours</p>
+            <p class="small-text">Monday - Friday, 9am - 4pm</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <h3>Campus Canteen</h3>
+            <p>Providing delicious, nutritious meals to the campus community since 2010.</p>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>contact@campuscanteen.edu</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>(555) 123-4567</span>
+            </div>
+          </div>
+          <div class="footer-hours">
+            <h3>Today's Hours</h3>
+            <div id="footer-hours-content">
+              <p>Loading hours...</p>
+            </div>
+            <div class="mt-1">
+              <a href="contact.html" class="link-primary">View All Hours</a>
+            </div>
+          </div>
+          <div class="footer-location">
+            <h3>Location</h3>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>
+                Student Union Building<br />
+                123 Campus Drive<br />
+                University Heights, CA 90210
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year"></span> Campus Canteen. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="search-overlay">
+      <div class="search-container">
+        <div class="search-header">
+          <h2>Search Menu</h2>
+          <button id="close-search" class="close-search">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="search-input-container">
+          <input type="text" id="search-input" placeholder="Search for menu items...">
+          <button id="search-button">
+            <i class="fa-solid fa-search"></i>
+          </button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-header">
+        <button id="close-mobile-menu" class="close-mobile-menu">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="feedback.html" class="active">Feedback</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-search">
+        <input type="text" id="mobile-search-input" placeholder="Search menu...">
+        <button id="mobile-search-button">
+          <i class="fa-solid fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+      <div class="toast-content">
+        <div class="toast-icon">
+          <i class="fa-solid fa-check-circle"></i>
+        </div>
+        <div class="toast-message">
+          <h4 id="toast-title">Success</h4>
+          <p id="toast-description">Your action was successful.</p>
+        </div>
+        <button id="close-toast" class="close-toast">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="save_feedback.js"></script>
+</body>
+</html>

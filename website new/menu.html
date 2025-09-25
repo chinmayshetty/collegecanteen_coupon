@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Campus Canteen</title>
+  <link rel="stylesheet" href="main.css" />
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header/Navbar -->
+    <header class="header">
+      <div class="container header-container">
+        <div class="logo">
+          <a href="index.html">Campus Canteen</a>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="menu.html" class="nav-link active">Menu</a></li>
+            <li><a href="feedback.html" class="nav-link">Feedback</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <!-- Cart Icon -->
+<div id="cart-icon">
+  <i class="fa-solid fa-cart-shopping"></i>
+  <span id="cart-count">0</span>
+</div>
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="cart-modal">
+  <div class="cart-modal-content">
+    <span id="close-modal" class="close-modal">&times;</span>
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+      <p>Your cart is empty.</p>
+    </div>
+  </div>
+</div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container section">
+      <h1 class="section-title">Our Delicious Menu</h1>
+      <div class="tabs">
+        <div class="tabs-list">
+          <button class="tab-trigger" data-tab="breakfast">Breakfast</button>
+          <button class="tab-trigger" data-tab="lunch">Lunch</button>
+          <button class="tab-trigger" data-tab="dinner">Dinner</button>
+          <button class="tab-trigger" data-tab="snacks">Snacks</button>
+        </div>
+        <div class="tabs-content">
+          <!-- Breakfast Items -->
+          <div class="tab-content" id="breakfast">
+            <div class="menu-items-container">
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/idli.jpg" alt="Idli" />
+                <h3>Idli</h3>
+                <p>Soft steamed rice cakes served with chutney and sambar.</p>
+                <p class="price">Rs30.00</p>
+                <button class="add-to-cart" data-item="Idli" data-price="30.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/Dosa.jpg" alt="Dosa" />
+                <h3>Masala Dosa</h3>
+                <p>Thin crispy rice crepe served with chutney and sambar.</p>
+                <p class="price">Rs50.00</p>
+                <button class="add-to-cart" data-item="Dosa" data-price="50.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/poha.jpg" alt="Poha" />
+                <h3>Poha</h3>
+                <p>Flattened rice cooked with spices, onions, and peanuts.</p>
+                <p class="price">Rs40.00</p>
+                <button class="add-to-cart" data-item="Poha" data-price="40.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/upma.jpg" alt="Upma" />
+                <h3>Upma</h3>
+                <p>Semolina porridge cooked with vegetables and spices.</p>
+                <p class="price">Rs35.00</p>
+                <button class="add-to-cart" data-item="Upma" data-price="35.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/paratha.jpg" alt="Aloo Paratha" />
+                <h3>Aloo Paratha</h3>
+                <p>Stuffed flatbread served with curd and pickle.</p>
+                <p class="price">Rs60.00</p>
+                <button class="add-to-cart" data-item="Aloo Paratha" data-price="60.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/vada.jpg" alt="Medu Vada" />
+                <h3>Medu Vada</h3>
+                <p>Fried lentil donuts served with chutney and sambar.</p>
+                <p class="price">Rs40.00</p>
+                <button class="add-to-cart" data-item="Medu Vada" data-price="40.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/chilla.jpg" alt="Besan Chilla" />
+                <h3>Besan Chilla</h3>
+                <p>Gram flour pancake cooked with vegetables and spices.</p>
+                <p class="price">Rs50.00</p>
+                <button class="add-to-cart" data-item="Besan Chilla" data-price="50.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/breakfast/puri.jpg" alt="Puri Bhaji" />
+                <h3>Puri Bhaji</h3>
+                <p>Fried puffed bread served with spiced potato curry.</p>
+                <p class="price">Rs60.00</p>
+                <button class="add-to-cart" data-item="Puri Bhaji" data-price="60.00">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lunch Items -->
+          <div class="tab-content" id="lunch">
+            <div class="menu-items-container">
+              <div class="menu-item-card">
+                <img src="gallery/lunch/thali.jpg" alt="Vegetarian Thali" />
+                <h3>Vegetarian Thali</h3>
+                <p>Complete Indian meal with rice, roti, dal, and vegetables.</p>
+                <p class="price">Rs120.00</p>
+                <button class="add-to-cart" data-item="Vegetarian Thali" data-price="120.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/biryani.jpg" alt="Chicken Biryani" />
+                <h3>Chicken Biryani</h3>
+                <p>Fragrant rice cooked with chicken and spices.</p>
+                <p class="price">Rs150.00</p>
+                <button class="add-to-cart" data-item="Chicken Biryani" data-price="150.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/rajma.jpg" alt="Rajma Chawal" />
+                <h3>Rajma Chawal</h3>
+                <p>Red kidney beans curry served with steamed rice.</p>
+                <p class="price">Rs90.00</p>
+                <button class="add-to-cart" data-item="Rajma Chawal" data-price="90.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/naan.jpg" alt="Butter Naan" />
+                <h3>Butter Naan</h3>
+                <p>Soft Indian bread served with butter.</p>
+                <p class="price">Rs40.00</p>
+                <button class="add-to-cart" data-item="Butter Naan" data-price="40.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/palakpaneer.jpg" alt="Palak Paneer" />
+                <h3>Palak Paneer</h3>
+                <p>Cottage cheese cooked in spinach gravy.</p>
+                <p class="price">Rs100.00</p>
+                <button class="add-to-cart" data-item="Palak Paneer" data-price="100.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/dal.jpg" alt="Dal Tadka" />
+                <h3>Dal Tadka</h3>
+                <p>Yellow lentils tempered with spices.</p>
+                <p class="price">Rs80.00</p>
+                <button class="add-to-cart" data-item="Dal Tadka" data-price="80.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/chole.jpg" alt="Chole Bhature" />
+                <h3>Chole Bhature</h3>
+                <p>Spiced chickpea curry served with fried bread.</p>
+                <p class="price">Rs90.00</p>
+                <button class="add-to-cart" data-item="Chole Bhature" data-price="90.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/lunch/fishcurry.jpg" alt="Fish Curry" />
+                <h3>Fish Curry</h3>
+                <p>Spicy fish curry served with steamed rice.</p>
+                <p class="price">Rs140.00</p>
+                <button class="add-to-cart" data-item="Fish Curry" data-price="140.00">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dinner Items -->
+          <div class="tab-content" id="dinner">
+            <div class="menu-items-container">
+              <div class="menu-item-card">
+                <img src="gallery/dinner/roti.jpg" alt="Tandoori Roti" />
+                <h3>Tandoori Roti</h3>
+                <p>Whole wheat flatbread cooked in a tandoor.</p>
+                <p class="price">Rs20.00</p>
+                <button class="add-to-cart" data-item="Tandoori Roti" data-price="20.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/kadhai.jpg" alt="Kadhai Paneer" />
+                <h3>Kadhai Paneer</h3>
+                <p>Cottage cheese cooked with bell peppers and spices.</p>
+                <p class="price">Rs120.00</p>
+                <button class="add-to-cart" data-item="Kadhai Paneer" data-price="120.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/butterchicken.jpg" alt="Butter Chicken" />
+                <h3>Butter Chicken</h3>
+                <p>Chicken cooked in creamy tomato gravy.</p>
+                <p class="price">Rs150.00</p>
+                <button class="add-to-cart" data-item="Butter Chicken" data-price="150.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/pulau.jpg" alt="Veg Biryani" />
+                <h3>Veg Biryani</h3>
+                <p>Fragrant rice cooked with vegetables and spices.</p>
+                <p class="price">Rs120.00</p>
+                <button class="add-to-cart" data-item="Veg Biryani" data-price="120.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/malai.jpg" alt="Malai Kofta" />
+                <h3>Malai Kofta</h3>
+                <p>Fried dumplings served in creamy gravy.</p>
+                <p class="price">Rs130.00</p>
+                <button class="add-to-cart" data-item="Malai Kofta" data-price="130.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/jeera.jpg" alt="Jeera Rice" />
+                <h3>Jeera Rice</h3>
+                <p>Steamed rice flavored with cumin seeds.</p>
+                <p class="price">Rs70.00</p>
+                <button class="add-to-cart" data-item="Jeera Rice" data-price="70.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/egg.jpg" alt="Egg Curry" />
+                <h3>Egg Curry</h3>
+                <p>Boiled eggs cooked in spicy curry.</p>
+                <p class="price">Rs100.00</p>
+                <button class="add-to-cart" data-item="Egg Curry" data-price="100.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/dinner/vegkorma.jpg" alt="Veg Korma" />
+                <h3>Veg Korma</h3>
+                <p>Mixed vegetables cooked in creamy coconut gravy.</p>
+                <p class="price">Rs110.00</p>
+                <button class="add-to-cart" data-item="Veg Korma" data-price="110.00">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Snacks Items -->
+          <div class="tab-content" id="snacks">
+            <div class="menu-items-container">
+              <div class="menu-item-card">
+                <img src="gallery/snackes/samosa.jpg" alt="Samosa" />
+                <h3>Samosa</h3>
+                <p>Fried pastry filled with spiced potatoes and peas.</p>
+                <p class="price">Rs20.00</p>
+                <button class="add-to-cart" data-item="Samosa" data-price="20.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/pakora.jpg" alt="Pakora" />
+                <h3>Pakora</h3>
+                <p>Fritters made with gram flour and vegetables.</p>
+                <p class="price">Rs30.00</p>
+                <button class="add-to-cart" data-item="Pakora" data-price="30.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/vadapav.jpg" alt="Vada Pav" />
+                <h3>Vada Pav</h3>
+                <p>Spicy potato fritter served in a bun.</p>
+                <p class="price">Rs25.00</p>
+                <button class="add-to-cart" data-item="Vada Pav" data-price="25.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/bhel.jpg" alt="Bhel Puri" />
+                <h3>Bhel Puri</h3>
+                <p>Puffed rice mixed with tangy tamarind sauce and spices.</p>
+                <p class="price">Rs30.00</p>
+                <button class="add-to-cart" data-item="Bhel Puri" data-price="30.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/pani.jpg" alt="Pani Puri" />
+                <h3>Pani Puri</h3>
+                <p>Hollow puris filled with spicy and tangy water.</p>
+                <p class="price">Rs40.00</p>
+                <button class="add-to-cart" data-item="Pani Puri" data-price="40.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/kachori.jpg" alt="Kachori" />
+                <h3>Kachori</h3>
+                <p>Fried pastry filled with spiced lentils.</p>
+                <p class="price">Rs35.00</p>
+                <button class="add-to-cart" data-item="Kachori" data-price="35.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/dhokla.jpg" alt="Dhokla" />
+                <h3>Dhokla</h3>
+                <p>Steamed fermented rice and lentil cake.</p>
+                <p class="price">Rs40.00</p>
+                <button class="add-to-cart" data-item="Dhokla" data-price="40.00">Add to Cart</button>
+              </div>
+              <div class="menu-item-card">
+                <img src="gallery/snackes/chai.jpg" alt="Masala Chai" />
+                <h3>Masala Chai</h3>
+                <p>Spiced Indian tea served hot.</p>
+                <p class="price">Rs15.00</p>
+                <button class="add-to-cart" data-item="Masala Chai" data-price="15.00">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Link JavaScript Files -->
+  <script src="tabs.js"></script> <!-- Handles tab switching -->
+  <script src="cart.js"></script> <!-- Handles Add to Cart functionality -->
+  <script src="menu.js"></script> <!-- Handles menu-specific logic -->
+</body>
+</html>
