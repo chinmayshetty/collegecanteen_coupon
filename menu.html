@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Canteen - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .category {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .category.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+            margin-right: 0.8rem;
+        }
+
+        .menu-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid #f0f0f0;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .item-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .badge-veg {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-nonveg {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-popular {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .no-items {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: relative;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🍽️ Campus Canteen</h1>
+        <p>Fresh food, great prices, happy students!</p>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Categories</h2>
+            <div class="category active" data-category="all">
+                <span class="category-icon">🍽️</span>All Items
+            </div>
+            <div class="category" data-category="breakfast">
+                <span class="category-icon">🥞</span>Breakfast
+            </div>
+            <div class="category" data-category="lunch">
+                <span class="category-icon">🍛</span>Lunch & Dinner
+            </div>
+            <div class="category" data-category="snacks">
+                <span class="category-icon">🍟</span>Snacks
+            </div>
+            <div class="category" data-category="beverages">
+                <span class="category-icon">☕</span>Beverages
+            </div>
+            <div class="category" data-category="desserts">
+                <span class="category-icon">🍰</span>Desserts
+            </div>
+        </div>
+
+        <div class="menu-content">
+            <h2 id="category-title">All Items</h2>
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { name: "Masala Dosa", price: 45, category: "breakfast", description: "Crispy rice crepe filled with spiced potato", type: "veg", popular: true },
+            { name: "Idli Sambar", price: 30, category: "breakfast", description: "Steamed rice cakes with lentil curry", type: "veg" },
+            { name: "Poha", price: 25, category: "breakfast", description: "Flattened rice with peanuts and spices", type: "veg" },
+            { name: "Omelette", price: 35, category: "breakfast", description: "Two eggs omelette with toast", type: "nonveg" },
+            
+            { name: "Veg Thali", price: 80, category: "lunch", description: "Complete meal with rice, dal, sabzi, roti & salad", type: "veg", popular: true },
+            { name: "Chicken Biryani", price: 120, category: "lunch", description: "Fragrant rice with tender chicken pieces", type: "nonveg", popular: true },
+            { name: "Paneer Butter Masala", price: 90, category: "lunch", description: "Cottage cheese in creamy tomato gravy", type: "veg" },
+            { name: "Dal Makhani", price: 70, category: "lunch", description: "Creamy black lentils slow-cooked", type: "veg" },
+            { name: "Fish Curry Rice", price: 110, category: "lunch", description: "Tangy fish curry served with rice", type: "nonveg" },
+            
+            { name: "Samosa", price: 15, category: "snacks", description: "Crispy pastry filled with spiced potatoes", type: "veg", popular: true },
+            { name: "Vada Pav", price: 20, category: "snacks", description: "Spicy potato fritter in a bun", type: "veg" },
+            { name: "French Fries", price: 40, category: "snacks", description: "Crispy golden fried potatoes", type: "veg" },
+            { name: "Chicken Cutlet", price: 50, category: "snacks", description: "Breaded chicken patty", type: "nonveg" },
+            { name: "Bhel Puri", price: 30, category: "snacks", description: "Puffed rice mixed with vegetables", type: "veg" },
+            
+            { name: "Chai", price: 10, category: "beverages", description: "Hot milk tea with spices", type: "veg", popular: true },
+            { name: "Coffee", price: 15, category: "beverages", description: "Fresh brewed coffee", type: "veg" },
+            { name: "Cold Coffee", price: 40, category: "beverages", description: "Chilled coffee with ice cream", type: "veg" },
+            { name: "Mango Lassi", price: 35, category: "beverages", description: "Sweet yogurt drink with mango", type: "veg" },
+            { name: "Fresh Lime Soda", price: 25, category: "beverages", description: "Refreshing lime with soda", type: "veg" },
+            { name: "Badam Milk", price: 30, category: "beverages", description: "Hot milk with almonds", type: "veg" },
+            
+            { name: "Gulab Jamun", price: 20, category: "desserts", description: "Soft milk dumplings in sugar syrup", type: "veg" },
+            { name: "Ice Cream", price: 35, category: "desserts", description: "Choice of vanilla, chocolate or strawberry", type: "veg" },
+            { name: "Brownie", price: 45, category: "desserts", description: "Chocolate brownie with ice cream", type: "veg", popular: true },
+            { name: "Fruit Salad", price: 40, category: "desserts", description: "Fresh seasonal fruits", type: "veg" }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-items">No items in this category</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="menu-item">
+                    <div class="item-header">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">₹${item.price}</div>
+                    </div>
+                    <div class="item-description">${item.description}</div>
+                    <div>
+                        <span class="item-badge badge-${item.type}">${item.type === 'veg' ? '🥬 Veg' : '🍖 Non-Veg'}</span>
+                        ${item.popular ? '<span class="item-badge badge-popular">⭐ Popular</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.category').forEach(cat => {
+            cat.addEventListener('click', function() {
+                document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                currentCategory = category;
+                
+                const titles = {
+                    all: 'All Items',
+                    breakfast: 'Breakfast Menu',
+                    lunch: 'Lunch & Dinner Menu',
+                    snacks: 'Snacks Menu',
+                    beverages: 'Beverages',
+                    desserts: 'Desserts'
+                };
+                
+                document.getElementById('category-title').textContent = titles[category];
+                renderMenu(category);
+            });
+        });
+
+        renderMenu('all');
+    </script>
+</body>
+</html>
